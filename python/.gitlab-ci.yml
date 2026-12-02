@@ -17,6 +17,7 @@ variables:
 default:
   tags:
     - public-runner-docker
+    - $RUNNER_TRUST  # trusted/untrusted pool, from common-ci-configuration's docs/runner-trust.md
 
 .python_job:
   extends: .configuration_template
