@@ -33,6 +33,10 @@ environment:
   kind: "container"
   image: "registry.gitlab.syncad.com/hive/workerbee/aidev-tests@sha256:c06ce3a6b7093568a0ac383db00e4af429e538b650be7a7e48ceaecf56afc132"
   inputs: ["pnpm-lock.yaml", ".aidev/runtime/Dockerfile"]
+  # The registry login `aidev project runtime-image build --push` pushes the image
+  # with: deploy token `aidev-publish-workerbee` (write_registry), provisioned as
+  # AIDEV_PROJECT_SECRET_PUBLISH_WORKERBEE_REGISTRY_REGISTRY_USER / _TOKEN.
+  credentials: workerbee-registry
 
 issues:
   intake_label: todo
