@@ -41,6 +41,7 @@ include:
 default:
   tags:
     - public-runner-docker
+    - $RUNNER_TRUST  # trusted/untrusted pool, from common-ci-configuration's docs/runner-trust.md
 
 lint:
   stage: .pre
