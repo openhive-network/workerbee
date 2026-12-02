@@ -92,6 +92,13 @@ git submodule update --init npm-common-config
 # put the printed repo@sha256:<digest> into project.yaml environment.image
 ```
 
+AIDEV builds and pushes it itself with `aidev project runtime-image build --project
+workerbee --ref <landed sha> [--inputs-from <candidate sha>] --push`, logged in as
+`environment.credentials` (`workerbee-registry`: the `aidev-publish-workerbee`
+deploy token). The login is read from the profile at `--ref`, which has to be on
+`aidev/integration` or a `session/*` branch, so a lock-file bump is built with
+`--ref` at a landed commit and `--inputs-from` the bump.
+
 Run a suite by hand the same way AIDEV does:
 
 ```bash
