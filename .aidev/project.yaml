@@ -29,10 +29,26 @@ branches:
   handoff_history: "linear"
 
 # How this project's suites execute (#13892): one kind, stated once.
+# The runtime follows ccc's node-test-tools:develop (aidev
+# docs/operations/project-test-runtimes.md, "A followed base"): AIDEV builds
+# runtime/Dockerfile on the tag's current digest and builds again when the tag or
+# an input moves, so a lock-file change needs no re-pin. `image` is the seed pin
+# (the base's digest when it was adopted); the suites don't run in it and it never
+# has to move. `inputs` are the files
+# the image is built from; .npmrc and pnpm-workspace.yaml are symlinks into the
+# npm-common-config submodule, so they also cover its commit.
 environment:
   kind: "container"
-  image: "registry.gitlab.syncad.com/hive/workerbee/aidev-tests@sha256:c06ce3a6b7093568a0ac383db00e4af429e538b650be7a7e48ceaecf56afc132"
-  inputs: ["pnpm-lock.yaml", ".aidev/runtime/Dockerfile"]
+  image: "registry.gitlab.syncad.com/hive/common-ci-configuration/node-test-tools@sha256:67816e2450adabbe7abbb50bf789221035071d9cb905bfb9aacbd74dba301afc"
+  build: {dockerfile: ".aidev/runtime/Dockerfile", context: "."}
+  base: {image: "registry.gitlab.syncad.com/hive/common-ci-configuration/node-test-tools:develop", follow: true}
+  inputs:
+    - "pnpm-lock.yaml"
+    - ".aidev/runtime/Dockerfile"
+    - "package.json"
+    - "packages/blog-logic/package.json"
+    - ".npmrc"
+    - "pnpm-workspace.yaml"
   # The registry login `aidev project runtime-image build --push` pushes the image
   # with: deploy token `aidev-publish-workerbee` (write_registry), provisioned as
   # AIDEV_PROJECT_SECRET_PUBLISH_WORKERBEE_REGISTRY_REGISTRY_USER / _TOKEN.

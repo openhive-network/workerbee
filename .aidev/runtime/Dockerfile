@@ -1,16 +1,19 @@
-# The image AIDEV runs this project's suites in (`environment.image` in
-# .aidev/project.yaml). It builds on common-ci-configuration's node-test-tools at its
-# moving `develop` tag, so Node and pnpm are the versions ccc's docker-bake.hcl
-# defines; this repository pins neither. Suites run with `--network none`, so
+# The image AIDEV runs this project's suites in. AIDEV builds it itself on the
+# followed base of .aidev/project.yaml (`environment.base`: common-ci-configuration's
+# node-test-tools at its moving `develop` tag), passing that tag's current digest as
+# BASE_IMAGE, so Node and pnpm are the versions ccc's docker-bake.hcl defines; this
+# repository pins neither. The build context is the checkout, narrowed by
+# Dockerfile.dockerignore to the files below. Suites run with `--network none`, so
 # everything an install and the Playwright suite need is in the image:
 #   - a pnpm store filled from pnpm-lock.yaml (`pnpm fetch`);
 #   - the Chromium build of the locked Playwright version, in /opt (the base image
 #     has its system dependencies; CI's `pretest` runs `playwright install chromium`);
-#   - the npm-common-config submodule at its pinned commit, in /opt, which
+#   - the npm-common-config submodule as checked out, in /opt, which
 #     .aidev/pnpm-deps.sh copies into a checkout whose submodule isn't initialised
 #     (.npmrc, pnpm-workspace.yaml and the tsconfig base are symlinks into it).
-# Build and pin it with .aidev/runtime/build.sh; see .aidev/README.md.
-FROM registry.gitlab.syncad.com/hive/common-ci-configuration/node-test-tools:develop
+# See .aidev/README.md.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
 
 USER root
 ENV HOME=/tmp \
@@ -21,7 +24,16 @@ ENV HOME=/tmp \
     NPM_CONFIG_UPDATE_NOTIFIER=false
 
 COPY npm-common-config/ /opt/npm-common-config/
-COPY fetch/ /tmp/pnpm-fetch/
+COPY package.json pnpm-lock.yaml /tmp/pnpm-fetch/
+COPY packages/blog-logic/package.json /tmp/pnpm-fetch/packages/blog-logic/
+# The checkout's .npmrc and pnpm-workspace.yaml are symlinks into the submodule, which
+# COPY would bring in as links: take their targets. A context whose submodule is not
+# initialised has an empty npm-common-config/, and the image would lack the catalogs.
+RUN if [ ! -f /opt/npm-common-config/pnpm-config/pnpm-workspace.yaml ] || [ ! -f /opt/npm-common-config/pnpm-config/.npmrc ]; then \
+        echo "the build context has no npm-common-config submodule: git submodule update --init npm-common-config" >&2; \
+        exit 1; \
+    fi \
+    && cp /opt/npm-common-config/pnpm-config/.npmrc /opt/npm-common-config/pnpm-config/pnpm-workspace.yaml /tmp/pnpm-fetch/
 # Three layers (the pnpm store, Chromium's headless shell, Chromium): as one layer it
 # is too big to push before a registry upload times out. Each later layer installs a
 # throwaway node_modules by copying, as hardlinks would bring the store files into it.

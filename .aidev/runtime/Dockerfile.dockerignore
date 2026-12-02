@@ -1,0 +1,8 @@
+# The build context of .aidev/runtime/Dockerfile is the checkout, which holds
+# node_modules, dist and the test results: send only the files the Dockerfile copies.
+*
+!package.json
+!pnpm-lock.yaml
+!packages/blog-logic/package.json
+!npm-common-config
+npm-common-config/.git

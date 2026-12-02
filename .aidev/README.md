@@ -72,36 +72,42 @@ jobs) isn't bound.
 ## The test runtime image (`runtime/`)
 
 The suites run in a container with `--network none` and your uid. The image is
-`common-ci-configuration`'s `node-test-tools:develop` (Node and pnpm at the versions
-ccc's `docker-bake.hcl` defines; this repository pins neither), plus a pnpm store
-filled with `pnpm fetch`, the Chromium build the locked Playwright needs, and a copy
-of the `npm-common-config` submodule.
+`runtime/Dockerfile` built on `common-ci-configuration`'s `node-test-tools:develop`
+(Node and pnpm at the versions ccc's `docker-bake.hcl` defines; this repository pins
+neither), plus a pnpm store filled with `pnpm fetch`, the Chromium build the locked
+Playwright needs, and a copy of the `npm-common-config` submodule.
 `pnpm-deps.sh` installs `node_modules` offline from the store, and copies the
 submodule in when the checkout hasn't initialised it (`.npmrc`, `pnpm-workspace.yaml`
 and the tsconfig base are symlinks into it).
 
-When `pnpm-lock.yaml`, `packages/blog-logic/package.json`, `packageManager`, the
-`npm-common-config` submodule commit or `runtime/Dockerfile` change, rebuild and
-re-pin **in the same commit**. The input hash also covers the current digest of
-`node-test-tools:develop`, so after ccc publishes a new Node, `build.sh --push`
-builds a new image to re-pin:
+AIDEV builds the image itself: `project.yaml` declares `node-test-tools:develop` as a
+followed base (`environment.base`, aidev `docs/operations/project-test-runtimes.md`,
+"A followed base"). Before a slot runs, AIDEV resolves the tag's current digest and
+builds `runtime/Dockerfile` with it as `BASE_IMAGE`, the checkout as the build
+context (narrowed by `runtime/Dockerfile.dockerignore` to the files the Dockerfile
+copies). It builds again whenever the tag moves or one of `environment.inputs`
+changes: `pnpm-lock.yaml`, `package.json`, `packages/blog-logic/package.json`,
+`runtime/Dockerfile`, and `.npmrc` and `pnpm-workspace.yaml`, whose submodule commit
+it also follows. A lock-file or submodule bump therefore needs no re-pin, and a slot's
+runtime line names `built|reused on followed base …node-test-tools:develop@sha256:…`.
+`environment.image` is only the seed pin AIDEV reads before a slot is resolved (the
+base's digest when the project adopted it); it never has to move. A new input file the Dockerfile copies goes into
+`environment.inputs` and `runtime/Dockerfile.dockerignore` together.
+
+The build reads the submodule from the checkout, so the checkout needs it initialised
+at the commit HEAD records; a context without it fails the build with
+`the build context has no npm-common-config submodule`.
+
+To build the same image locally (it is neither pinned nor pushed):
 
 ```bash
 git submodule update --init npm-common-config
-.aidev/runtime/build.sh --push   # registry digest if aidev-<input hash> exists, else build + push
-# put the printed repo@sha256:<digest> into project.yaml environment.image
+.aidev/runtime/build.sh   # prints the local tag, workerbee-aidev-runtime:local
 ```
-
-AIDEV builds and pushes it itself with `aidev project runtime-image build --project
-workerbee --ref <landed sha> [--inputs-from <candidate sha>] --push`, logged in as
-`environment.credentials` (`workerbee-registry`: the `aidev-publish-workerbee`
-deploy token). The login is read from the profile at `--ref`, which has to be on
-`aidev/integration` or a `session/*` branch, so a lock-file bump is built with
-`--ref` at a landed commit and `--inputs-from` the bump.
 
 Run a suite by hand the same way AIDEV does:
 
 ```bash
 docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
-  -v "$PWD":/work -w /work <environment.image> .aidev/run-checks.sh quick lint typecheck build test-mock
+  -v "$PWD":/work -w /work workerbee-aidev-runtime:local .aidev/run-checks.sh quick lint typecheck build test-mock
 ```

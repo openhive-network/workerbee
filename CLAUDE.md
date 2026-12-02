@@ -11,7 +11,7 @@ When AIDEV runs you on an issue, no one is there to answer questions. GitLab CI 
 - **Iterate:** `.aidev/run-checks.sh dev lint` (or `typecheck`, `build`, `test-mock`) runs one step (`test` the `workerbee_testsuite` project, `test-mock-a`/`-b`/`-c` a third of the mock project, `test-offline` the `@offline` tests). Playwright steps need `build` first.
 - **No network:** suites run with `--network none`, and so can CI's `test` job. `workerbee_testsuite` tests (the `test` fixture) talk to a local node that replays `__tests__/assets/api-recordings/<file>/<title>.json.gz`; a new or changed test that calls the chain needs its recording: run it once with network access and `WORKERBEE_TEST_RECORD_FROM=https://api.hive.blog` and commit the file it writes. A test with its own local stub node and no chain calls gets the `@offline` tag instead.
 - **Size limit:** `size-limit` fails the build when `dist/bundle` passes 181 kB or `dist/blog-logic` 46 kB.
-- **Dependencies:** a change to `pnpm-lock.yaml`, `packageManager` or the `npm-common-config` submodule needs a new test image. Run `.aidev/runtime/build.sh --push` and put the printed reference in `.aidev/project.yaml` `environment.image` in the same commit (see `.aidev/README.md`).
+- **Dependencies:** the test image follows ccc's `node-test-tools:develop`: AIDEV rebuilds it when `pnpm-lock.yaml`, a `package.json`, the `npm-common-config` submodule or `.aidev/runtime/Dockerfile` changes, so a dependency change needs no re-pin (see `.aidev/README.md`).
 
 ## Tech Stack
 
@@ -164,7 +164,7 @@ Full port of the TypeScript WorkerBee library to Python, maintaining identical a
 
 **Runtime:** Python 3.12+, async/await throughout
 
-**Dependency:** `hiveio-wax>=2.0.2`
+**Dependency:** `hiveio-wax` - a development build of hive/wax!682, pinned in `python/pyproject.toml`; chain models are dataclasses of `hiveio_api` (assets `Asset`, dates `HiveDateTime`), operation bodies stay JSON objects as in TS
 
 **Conventions:**
 - `snake_case` methods/params (Pythonic; TS API translated): `used_contexts`, `push_options`, `has_registered`, `on_block` (TS `onBlock`)
