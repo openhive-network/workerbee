@@ -230,7 +230,7 @@ class TestOperationBodiesAreApiJson:
 
     @pytest.mark.asyncio
     async def test_body_of_known_operation_has_keys_and_assets_of_the_api(self) -> None:
-        body = {"from": "mxchive", "to": "bob", "amount": {"amount": "1000", "precision": 3, "nai": "@@000000021"}, "memo": "m"}
+        body: dict[str, object] = {"from": "mxchive", "to": "bob", "amount": {"amount": "1000", "precision": 3, "nai": "@@000000021"}, "memo": "m"}
         operations = await _collect_operations(make_transaction(make_operation("transfer_operation", body)))
 
         assert operations["operations"][0]["operation"] == Operation(type="transfer_operation", value=body)
@@ -249,7 +249,7 @@ class TestOperationBodiesAreApiJson:
 
     @pytest.mark.asyncio
     async def test_filter_and_provider_read_collected_bodies(self) -> None:
-        body = {"from": "mxchive", "to": "bob", "amount": {"amount": "1000", "precision": 3, "nai": "@@000000021"}, "memo": ""}
+        body: dict[str, object] = {"from": "mxchive", "to": "bob", "amount": {"amount": "1000", "precision": 3, "nai": "@@000000021"}, "memo": ""}
         context = _operation_collector_context(make_transaction(make_operation("transfer_operation", body)))
 
         assert await ExchangeTransferFilter().match(context) is True
