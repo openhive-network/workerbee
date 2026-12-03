@@ -1105,14 +1105,14 @@ reference = "gitlab-hive"
 
 [[package]]
 name = "hiveio-wax"
-version = "1.28.8.dev20261203093725"
+version = "1.28.8.dev20261203102358"
 description = ""
 optional = false
 python-versions = ">=3.12,<4"
 groups = ["main"]
 files = [
-    {file = "hiveio_wax-1.28.8.dev20261203093725-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:01c4dc4dca50bbaa2f3d4bea1de3729245f1edde7b46a1a8ea237004442663c4"},
-    {file = "hiveio_wax-1.28.8.dev20261203093725-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:96a693df40be04a6a4177d203ab0f0a6cc37eca608a0c3eefb3ed2e3b5fb55fb"},
+    {file = "hiveio_wax-1.28.8.dev20261203102358-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:c9112c8a1cf0f3fca899219ece9976ed2e332dfa0878ffbac6c647726970e760"},
+    {file = "hiveio_wax-1.28.8.dev20261203102358-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:1757e28ca9bb818ca900a454048fbb694c444ead8caf23f3fb2f75e411b61a58"},
 ]
 
 [package.dependencies]
@@ -3205,4 +3205,4 @@ reference = "gitlab-hive"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<4"
-content-hash = "530ac663b56786300f245c4c1a85cd70ed8a4f0f59f07144417a06c9b1c35cba"
+content-hash = "c8ea361cb8d84031b1ae2b84f1153dd24ed393dc8ab3ccfec02163a7f2417a9f"

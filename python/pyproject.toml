@@ -34,7 +34,7 @@ poetry-dynamic-versioning = { version = ">=1.0.0,<2.0.0", extras = ["plugin"] }
 [tool.poetry.dependencies]
 # hiveio-wax requires Python >=3.12, so that is the effective floor.
 python = ">=3.12,<4"
-hiveio-wax = "1.28.8.dev20261203093725"  # build of hive/wax!726 (chains typed by extended collections)
+hiveio-wax = "1.28.8.dev20261203102358"  # build of hive/wax!727 (declare_api, chains typed by extended collections)
 hiveio-api = "1.28.8rc3.dev20261203093036"  # build of hive/hive!2195, the one of wax (imported directly: models, Asset)
 
 
