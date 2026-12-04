@@ -49,7 +49,7 @@ lint:
   script:
     - npm run lint-ci
 
-# Builds and supplements wiki URL so it is available in Wiki and published package README
+# Builds and supplements the GitLab Pages API reference URL so it is available in the published package README
 build:
   stage: build
   extends: .npm_build_template
@@ -88,18 +88,6 @@ test:
     - job: build
       artifacts: true
 
-push_to_wiki:
-  extends: .npm_push_doc_template
-  stage: deploy
-  variables:
-    WIKI_PUSH_TOKEN: "$WIKI_PUSH_TOKEN"
-    DIST_DIR: "$CI_PROJECT_DIR/dist"
-  needs:
-    - job: build
-      artifacts: true
-    - job: generate_docs
-      artifacts: true
-
 deploy_dev_package:
   stage: deploy
   extends: .npm_deploy_package_template
@@ -108,7 +96,6 @@ deploy_dev_package:
     DIST_DIR: "$CI_PROJECT_DIR/dist"
   needs:
     - job: test
-    - job: push_to_wiki
     - job: build
       artifacts: true
 
@@ -125,7 +112,6 @@ deploy_production_public_npm:
   needs:
     - job: deploy_dev_package
     - job: test
-    - job: push_to_wiki
     - job: build
       artifacts: true
 
@@ -155,4 +141,19 @@ deploy_to_github_pages:
     - job: generate_html_docs
       artifacts: true
     - job: generate_docs
+      artifacts: true
+
+# =============================================================================
+# GitLab Pages Release Documentation
+# =============================================================================
+# Publishes the HTML TypeDoc of each release to ${CI_PAGES_URL}/<tag>/.
+# Keep the job name `release_docs` in every release: each release restores the
+# previously published site from this job's artifact, so renaming it drops the
+# docs of earlier releases.
+
+release_docs:
+  extends: .npm_release_docs_pages_template
+  stage: deploy
+  needs:
+    - job: generate_html_docs
       artifacts: true
