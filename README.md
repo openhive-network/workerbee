@@ -304,7 +304,7 @@ You can check the full list of available categories in the [docs/predefined_filt
 
 ## 📖 API Reference
 
-For a detailed API definition, please see our [Wiki](${GEN_DOC_URL}).
+For a detailed API definition, please see our [API reference](${GEN_DOC_URL}).
 
 ## 🛠️ Development and Testing
 
