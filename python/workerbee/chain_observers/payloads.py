@@ -13,7 +13,7 @@ import-time cost (the ``*_description`` modules are large - see
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, TypedDict, TypeGuard
+from typing import TYPE_CHECKING, Any, TypedDict, TypeGuard, TypeVar
 
 if TYPE_CHECKING:
     from datetime import datetime
@@ -34,7 +34,11 @@ class PayloadBase(TypedDict):
     """
 
 
-def has_payload[PayloadT: PayloadBase](note: object, payload_cls: type[PayloadT]) -> TypeGuard[PayloadT]:
+# not in the syntax of PEP 695: get_type_hints() of Python 3.12.0 - 3.12.3 cannot resolve it (CPython gh-114053)
+PayloadT = TypeVar("PayloadT", bound=PayloadBase)
+
+
+def has_payload(note: object, payload_cls: type[PayloadT]) -> TypeGuard[PayloadT]:  # noqa: UP047 - see `PayloadT`
     """Whether ``note`` carries every declared key of ``payload_cls``, present and non-None.
 
     A ``TypeGuard`` so a caller can narrow a loosely-typed notification to one

@@ -8,13 +8,16 @@ parameter is the type of the result of the classifier.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, NotRequired, TypedDict
+from typing import TYPE_CHECKING, Generic, NotRequired, TypedDict, TypeVar
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+# not in the syntax of PEP 695: get_type_hints() of Python 3.12.0 - 3.12.3 cannot resolve it (CPython gh-114053)
+ClassifierResultT = TypeVar("ClassifierResultT", covariant=True)  # as inferred for `[ClassifierResultT]` (unused in the class)
 
-class CollectorClassifierBase[ClassifierResultT]:
+
+class CollectorClassifierBase(Generic[ClassifierResultT]):  # noqa: UP046 - see `ClassifierResultT`
     """Base class for all classifiers.
 
     Used as dict keys in DataEvaluationContext and FactoryBase.

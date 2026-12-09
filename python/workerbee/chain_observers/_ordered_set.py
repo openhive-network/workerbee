@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Hashable, Iterable, Iterator, MutableSet
+from typing import TypeVar
+
+# not in the syntax of PEP 695: get_type_hints() of Python 3.12.0 - 3.12.3 cannot resolve it (CPython gh-114053)
+T = TypeVar("T", bound=Hashable)
 
 
-class OrderedSet[T: Hashable](MutableSet[T]):
+class OrderedSet(MutableSet[T]):
     """A small mutable set that preserves first-insertion order when iterated."""
 
     def __init__(self, values: Iterable[T] = ()) -> None:

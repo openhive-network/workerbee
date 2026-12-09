@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import bisect
 from collections.abc import Iterator
-from typing import TypeVar
+from typing import Generic, TypeVar
 
+# not in the syntax of PEP 695: get_type_hints() of Python 3.12.0 - 3.12.3 cannot resolve it (CPython gh-114053)
 T = TypeVar("T")
 
 
-class BucketAggregateQueue[T]:
+class BucketAggregateQueue(Generic[T]):  # noqa: UP046 - see `T`
     def __init__(self, bucket_size: int) -> None:
         if bucket_size <= 0:
             raise ValueError("bucket_size must be positive")

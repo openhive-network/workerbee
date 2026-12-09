@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import time
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ParamSpec
 
 from ..classifiers.dynamic_global_properties_classifier import DynamicGlobalPropertiesClassifier
 from .data_evaluation_context import DataEvaluationContext
@@ -19,6 +19,9 @@ if TYPE_CHECKING:
     from ..collectors.collector_base import CollectorBase, TCollectorResult
     from ..interfaces import IWorkerBee
     from ..observer_mediator import ObserverMediator
+
+# not in the syntax of PEP 695: get_type_hints() of Python 3.12.0 - 3.12.3 cannot resolve it (CPython gh-114053)
+P = ParamSpec("P")
 
 
 class EClassifierOrigin:
@@ -47,7 +50,7 @@ class FactoryBase:
         manager rather than computing elapsed time by hand."""
         self._timings[name] = self._timings.get(name, 0) + timing
 
-    def register_classifier[**P](
+    def register_classifier(
         self,
         classifier: IEvaluationContextClass,
         collector_class: Callable[P, CollectorBase],
