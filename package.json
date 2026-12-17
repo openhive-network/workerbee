@@ -62,6 +62,10 @@
     "dist/blog-logic/index.d.ts",
     "dist/blog-logic/index.js"
   ],
+  "dependencies": {
+    "@hiveio/wax-api-hafbe": ">= 1.28.8-0 < 1.29.0",
+    "@hiveio/wax-api-jsonrpc": ">= 1.28.8-0 < 1.29.0"
+  },
   "devDependencies": {
     "@eslint/compat": "^1.2.7",
     "@eslint/eslintrc": "^3.2.0",
