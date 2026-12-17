@@ -77,6 +77,13 @@ overrides:
 importers:
 
   .:
+    dependencies:
+      '@hiveio/wax-api-hafbe':
+        specifier: '>= 1.28.8-0 < 1.29.0'
+        version: 1.28.11
+      '@hiveio/wax-api-jsonrpc':
+        specifier: '>= 1.28.8-0 < 1.29.0'
+        version: 1.28.11
     devDependencies:
       '@eslint/compat':
         specifier: ^1.2.7
@@ -439,8 +446,14 @@ packages:
     resolution: {integrity: sha1-ifkOP0eWUWOz3pf8Th5gGA4Ux+Q=, tarball: https://gitlab.syncad.com/api/v4/projects/558/packages/npm/@hiveio/beekeeper/-/@hiveio/beekeeper-1.28.9-rc0-stable.261107004332.tgz}
     engines: {node: '>=24'}
 
+  '@hiveio/wax-api-hafbe@1.28.11':
+    resolution: {integrity: sha1-xHQFN8tbvovm/cz+J0grmaG18Mk=, tarball: https://gitlab.syncad.com/api/v4/projects/358/packages/npm/@hiveio/wax-api-hafbe/-/@hiveio/wax-api-hafbe-1.28.11.tgz}
+
   '@hiveio/wax-api-hafbe@1.28.4':
     resolution: {integrity: sha1-pVCg7PFHORraD3D/00VnzNYVkIY=, tarball: https://gitlab.syncad.com/api/v4/projects/358/packages/npm/@hiveio/wax-api-hafbe/-/@hiveio/wax-api-hafbe-1.28.4.tgz}
+
+  '@hiveio/wax-api-jsonrpc@1.28.11':
+    resolution: {integrity: sha1-vYgDT4btBcK9UWP4j9z+Ve3/VzI=, tarball: https://gitlab.syncad.com/api/v4/projects/198/packages/npm/@hiveio/wax-api-jsonrpc/-/@hiveio/wax-api-jsonrpc-1.28.11.tgz}
 
   '@hiveio/wax-api-jsonrpc@1.28.4':
     resolution: {integrity: sha1-FU095wjBfkCpgI2w9qnT0J0hJSU=, tarball: https://gitlab.syncad.com/api/v4/projects/198/packages/npm/@hiveio/wax-api-jsonrpc/-/@hiveio/wax-api-jsonrpc-1.28.4.tgz}
@@ -3283,7 +3296,11 @@ snapshots:
 
   '@hiveio/beekeeper@1.28.9-rc0-stable.261107004332': {}
 
+  '@hiveio/wax-api-hafbe@1.28.11': {}
+
   '@hiveio/wax-api-hafbe@1.28.4': {}
+
+  '@hiveio/wax-api-jsonrpc@1.28.11': {}
 
   '@hiveio/wax-api-jsonrpc@1.28.4': {}
 
