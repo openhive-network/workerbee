@@ -7,15 +7,15 @@ settings:
 catalogs:
   hiveio-toolset:
     '@hiveio/wax':
-      specifier: 1.28.8-stable.261028191145
-      version: 1.28.8-stable.261028191145
+      specifier: 2.1.0
+      version: 2.1.0
   typescript-toolset:
     tsx:
       specifier: 4.23.15
       version: 4.23.15
 
 overrides:
-  '@hiveio/beekeeper': 1.28.9-rc0-stable.261107004332
+  '@hiveio/beekeeper': 1.28.10
 
 importers:
 
@@ -26,10 +26,10 @@ importers:
         version: 2.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@hiveio/wax':
         specifier: catalog:hiveio-toolset
-        version: 1.28.8-stable.261028191145
+        version: 2.1.0
       '@hiveio/workerbee':
         specifier: file:../..
-        version: file:../..(@hiveio/wax@1.28.8-stable.261028191145)
+        version: file:../..(@hiveio/wax@2.1.0)
       cors:
         specifier: ^2.8.5
         version: 2.8.5
@@ -203,15 +203,15 @@ packages:
     resolution: {integrity: sha512-YE8Lj4LycKxig+2z8VQXNiedQq0lx0pQk9q6USsbHZIFaZePWvkZAJAFy2q9qmLFH5Ca5Nu/TGTiZFQbmbLOVQ==, tarball: https://registry.npmjs.org/@hiveio/content-renderer/-/content-renderer-2.3.1.tgz}
     engines: {node: '>=20'}
 
-  '@hiveio/wax@1.28.8-stable.261028191145':
-    resolution: {integrity: sha1-FT9OHciWwgkExNyutr7xtQRs9Oo=, tarball: https://gitlab.syncad.com/api/v4/projects/419/packages/npm/@hiveio/wax/-/@hiveio/wax-1.28.8-stable.261028191145.tgz}
+  '@hiveio/wax@2.1.0':
+    resolution: {integrity: sha1-FMxSpiqfWC0NhIIDzoloYXQJx9s=, tarball: https://gitlab.syncad.com/api/v4/projects/419/packages/npm/@hiveio/wax/-/@hiveio/wax-2.1.0.tgz}
     engines: {node: '>=24'}
 
   '@hiveio/workerbee@file:../..':
     resolution: {directory: ../.., type: directory}
     engines: {node: '>=24'}
     peerDependencies:
-      '@hiveio/wax': '>= 1.28.8-0 < 1.29.0'
+      '@hiveio/wax': '>= 1.28.8-0 < 1.29.0 || ^2.1.0'
 
   '@sindresorhus/is@4.6.0':
     resolution: {integrity: sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw==}
@@ -755,13 +755,13 @@ snapshots:
       - react
       - react-dom
 
-  '@hiveio/wax@1.28.8-stable.261028191145':
+  '@hiveio/wax@2.1.0':
     dependencies:
       events: 3.3.0
 
-  '@hiveio/workerbee@file:../..(@hiveio/wax@1.28.8-stable.261028191145)':
+  '@hiveio/workerbee@file:../..(@hiveio/wax@2.1.0)':
     dependencies:
-      '@hiveio/wax': 1.28.8-stable.261028191145
+      '@hiveio/wax': 2.1.0
 
   '@sindresorhus/is@4.6.0': {}
 
